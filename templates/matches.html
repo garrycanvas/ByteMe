@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Matches - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h1 class="h4 mb-1">Your Matches</h1>
+    <p class="text-muted mb-0">People with complementary skills.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('profile') }}">Edit Skills</a>
+</div>
+
+{% if matches and matches|length > 0 %}
+  <div class="row g-4">
+    {% for match in matches %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <h5 class="card-title mb-1">{{ match.name }}</h5>
+                <div class="text-secondary small">Rating: {{ match.rating or 0.0 }} / 5</div>
+              </div>
+              <span class="badge bg-success">Match</span>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-semibold">They can teach</div>
+              <div class="text-secondary">{{ match.skills_have or '—' }}</div>
+            </div>
+            <div class="mb-3">
+              <div class="fw-semibold">They want to learn</div>
+              <div class="text-secondary">{{ match.skills_want or '—' }}</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <form action="/matches" method="POST" class="d-flex gap-2 align-items-center">
+                <input type="hidden" name="ratee_id" value="{{ match.id }}">
+                <select class="form-select form-select-sm" name="score" style="width: 90px;">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+                <button class="btn btn-sm btn-primary" type="submit">Rate</button>
+              </form>
+
+              <form action="/messages" method="POST" class="d-flex gap-2 flex-grow-1">
+                <input type="hidden" name="receiver_id" value="{{ match.id }}">
+                <input class="form-control form-control-sm" type="text" name="content" placeholder="Send a quick message..." required>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Send</button>
+              </form>
+            </div>
+
+            <div class="mt-2">
+              <small class="text-muted">Tip: Rate users to help others discover great matches.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    No matches yet. Add more skills on your <a href="{{ url_for('profile') }}" class="alert-link">profile</a> and create another user to match with.
+  </div>
+{% endif %}
+{% endblock %}

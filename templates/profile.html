@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-start justify-content-between mb-3">
+          <div>
+            <h1 class="h4 mb-1">Welcome, {{ user['name'] }}!</h1>
+            <p class="text-muted mb-0">Update your skills and get smart recommendations.</p>
+          </div>
+          <a class="btn btn-outline-secondary" href="{{ url_for('matches') }}">Find Matches</a>
+        </div>
+
+        <form method="POST" action="/profile">
+          <div class="mb-3">
+            <label class="form-label"><strong>Skills I have (can teach)</strong></label>
+            <input class="form-control" type="text" name="skills_have" value="{{ user['skills_have'] or '' }}" placeholder="Python, Guitar, Cooking">
+            <div class="form-text">Comma-separated list of what you can teach.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"><strong>Skills I want to learn</strong></label>
+            <input class="form-control" type="text" name="skills_want" value="{{ user['skills_want'] or '' }}" placeholder="Spanish, Drawing, React">
+            <div class="form-text">Comma-separated list of what you want to learn.</div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+
+        {% if recommendations %}
+        <div class="mt-5 p-4 rounded bg-light border">
+          <h5 class="mb-3">✨ AI Skill Recommender</h5>
+          <p class="text-muted">Based on what you want to learn, you might also enjoy:</p>
+          <div class="d-flex flex-wrap gap-2">
+            {% for rec in recommendations %}
+              <button type="button" class="btn btn-sm btn-outline-primary" onclick="addSkill('{{ rec }}')">+ {{ rec }}</button>
+            {% endfor %}
+          </div>
+          <p class="mt-3 text-muted"><small>Click a suggestion to add it to your wishlist.</small></p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function addSkill(skill) {
+    const wantInput = document.querySelector('input[name="skills_want"]');
+    if (!wantInput) return;
+    const current = wantInput.value.trim();
+    wantInput.value = current ? `${current}, ${skill}` : skill;
+  }
+</script>
+{% endblock %}

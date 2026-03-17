@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Messages - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h1 class="h4 mb-1">Messages</h1>
+    <p class="text-muted mb-0">Send and receive messages from your matches.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('matches') }}">Find Matches</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Send a New Message</h5>
+        <form action="/messages" method="POST">
+          <div class="mb-3">
+            <label class="form-label">To</label>
+            <select class="form-select" name="receiver_id" required>
+              <option value="">-- Choose User --</option>
+              {% for user in other_users %}
+                <option value="{{ user.id }}">{{ user.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" name="content" rows="4" required placeholder="Hey! Notice we are a good match for skills..."></textarea>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Inbox</h5>
+            {% if inbox %}
+              <div class="list-group">
+                {% for msg in inbox %}
+                  <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                      <div><strong>From:</strong> {{ msg.sender_name }}</div>
+                      <small class="text-muted">{{ msg.timestamp }}</small>
+                    </div>
+                    <p class="mb-0 mt-2">{{ msg.content }}</p>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-muted mb-0">No new messages.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Sent Messages</h5>
+            {% if sent %}
+              <div class="list-group">
+                {% for msg in sent %}
+                  <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                      <div><strong>To:</strong> {{ msg.receiver_name }}</div>
+                      <small class="text-muted">{{ msg.timestamp }}</small>
+                    </div>
+                    <p class="mb-0 mt-2">{{ msg.content }}</p>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-muted mb-0">No sent messages.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
