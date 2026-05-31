@@ -4,12 +4,12 @@ A Flask-based skill exchange platform where users can register, create profiles 
 
 ## Features
 
-- User registration and authentication
-- Profile management with skills
-- AI-powered skill recommendations
-- Skill matching system
-- Messaging between users
-- Rating system for matches
+- User registration and authentication.
+- Profile management with skills.
+- AI-powered skill recommendations.
+- Skill matching system.
+- Messaging between users.
+- Rating system for matches.
 
 ## Local Development
 
